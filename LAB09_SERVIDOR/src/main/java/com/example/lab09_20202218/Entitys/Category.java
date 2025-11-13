@@ -1,5 +1,4 @@
 package com.example.lab09_20202218.Entitys;
-
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;

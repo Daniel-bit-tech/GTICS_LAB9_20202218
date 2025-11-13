@@ -1,10 +1,66 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Inventario</title>
 </head>
 <body>
+<div class="container">
+    <h1>Inventario</h1>
+    <hr>
 
+    <h2>Buscar producto por id:</h2>
+
+    <div class="search-box">
+        <form th:action="@{/product/list}" method="get">
+            <label for="id">id del producto:</label>
+            <input type="text" id="id" name="id" th:value="${param.id}" />
+            <button type"submit">Buscar</button>
+        </form>
+    </div>
+
+    <div th:if="${productFound}" class="result" style="background-color: #e6ffe6;">
+        <h3>Producto:</h3>
+        <p>
+            <strong>ID:</strong> <span th:text="${productFound.productId}"></span> <br>
+            <strong>Nombre:</strong> <span th:text="${productFound.productName}"></span> <br>
+            <strong>Categoría:</strong> <span th:text="${productFound.category?.categoryName}"></span> <br>
+            <strong>Proveedor:</strong> <span th:text="${productFound.supplier?.contactName}"></span> <br>
+        </p>
+    </div>
+
+    <div th:if="${errorSearch}" class="error" style="color: red;">
+        <p th:text="${errorSearch}"></p>
+    </div>
+
+    <hr>
+
+    <h2>Lista de Productos</h2>
+    <div th:if="${errorList}" class="error" style="color: red;">
+        <p th:text="${errorList}"></p>
+    </div>
+
+    <table border="1" style="width: 100%;">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th>Proveedor</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="prod : ${products}">
+            <td th:text="${prod.productId}"></td>
+            <td th:text="${prod.productName}"></td>
+            <td th:text="${prod.category?.categoryName}"></td>
+            <td th:text="${prod.supplier?.contactName}"></td>
+        </tr>
+        <tr th:if="${products == null or #lists.isEmpty(products)}">
+            <td colspan="4" style="text-align: center;">No hay más productos</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
 </body>
 </html>

@@ -19,8 +19,6 @@ public class Supplier {
     @Column(name = "ContactName")
     private String contactName;
 
-
-
     @Column(name = "Address")
     private String address;
 

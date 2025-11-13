@@ -18,7 +18,7 @@ public class WebSecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 
         http.authorizeHttpRequests()
-                .requestMatchers("/api/product").authenticated()
+                .requestMatchers("/api/product/**").authenticated()
                 .anyRequest().permitAll();
 
         http.httpBasic();
